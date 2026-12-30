@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Alvo metas</title>
+<meta name="claude:search" content="Alvo, painel premium de metas financeiras em azul-petróleo e turquesa. Várias metas com foto, gráfico de projeção, anel 3D de distribuição, histórico de depósitos e simulação de CDB a 100% do CDI.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* painel em vidro: patrimônio, projeção, anel 3D, metas, depósitos; navegação inferior */
+:root{color-scheme:dark;--bg:#03090d;--fg:#eef7f9;--mut:#8aa3ab;--tur:#3ee6d2;--prata:#d5e3e8;--line:#ffffff17}
+*{box-sizing:border-box}
+body{min-height:100vh;background:radial-gradient(90% 40% at 0 0,#0f4a5c,transparent 70%),radial-gradient(70% 35% at 100% 35%,#0a2f4a,transparent 70%),var(--bg);color:var(--fg);font:14px Inter,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:480px;margin:auto;padding-block:18px 110px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.marca{font-size:24px;font-weight:700;letter-spacing:.4em;background:linear-gradient(90deg,#fff,var(--tur));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut);font-size:12px}
+h2{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--prata)}
+.card{background:linear-gradient(160deg,#ffffff14,#ffffff05 45%,#ffffff03);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);backdrop-filter:blur(14px);box-shadow:0 20px 40px #0007,inset 0 1px 0 #ffffff1c}
+.destaque{border-color:#3ee6d266}
+.valor{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ok{color:var(--tur);font-weight:600}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--mut);font-size:10px}
+.anel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.pizza{max-width:270px;margin:auto}svg text.c1,svg text.c3{font-size:11px}svg text.c2{font-size:14px;font-weight:700;fill:var(--fg)}
+.fatia{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin-top:8px}.fatia.on{border-color:var(--tur);background:#3ee6d21c}
+.nm,.vl{display:grid;min-width:0;overflow-wrap:anywhere}.nm{flex:1}.vl{text-align:right}
+.ponto{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.barra{height:6px;border-radius:9px;background:#ffffff14}.barra i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#177e89,var(--tur),#fff);box-shadow:0 0 12px var(--tur)}
+.linha{display:flex;justify-content:space-between;gap:10px}.linha>*{min-width:0;overflow-wrap:anywhere}
+.capa{height:150px;border-radius:14px;background:linear-gradient(130deg,#0f4a5c,#0b1c2b);background-size:cover;background-position:center}
+button,input{font:inherit;color:var(--fg);min-width:0}
+button{cursor:pointer;border:1px solid var(--line);background:#ffffff0d;border-radius:12px;padding:11px 14px;font-weight:600}
+.p{background:linear-gradient(135deg,#9ff8ec,#22b8b0);color:#032224;border:0}
+select{font:inherit;color:var(--fg);min-width:0}
+input,select{background:#061218;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line)}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#061218}
+label{display:grid;gap:4px;font-size:12px;color:var(--mut)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aba{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;background:#061218ee;border-top:1px solid var(--line);padding:10px max(10px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));z-index:3}
+nav button{flex:1;max-width:120px;border:0;background:none;color:var(--mut);padding:10px 4px}nav .on{background:#3ee6d21c;color:var(--tur)}
+#veu{position:fixed;inset:0;background:#000b;display:flex;align-items:flex-end;justify-content:center;z-index:5}
+#f{width:100%;max-width:480px;max-height:92%;overflow:auto;display:grid;gap:10px;background:#0a1a22;border-top:1px solid var(--tur);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#3ee6d20d 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#3ee6d20d 1px,transparent 1px) 0 0/32px 32px}
+main{position:relative}.valor,.num{font-family:ui-monospace,"SF Mono",monospace;letter-spacing:-.03em}
+.card{border-radius:6px 22px 6px 22px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tres>div{border:1px solid var(--line);border-radius:12px;padding:10px 8px;overflow-wrap:anywhere}.tres b{font-size:17px;color:var(--tur)}
+.vivo:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;margin-right:6px;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}@media(prefers-reduced-motion:reduce){.vivo:before{animation:none}}
+summary{cursor:pointer;color:var(--tur);font-weight:600}.rola{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:11px}td,th{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+</style>
+<main>
+<div class="topo"><div><div class="marca">ALVO</div><div class="mut" id="dia"></div></div><button id="ex">Ver exemplo</button></div>
+<div class="aba" id="painel">
+<div class="card"><h2>Mercado · Banco Central</h2><div id="status" class="mut"></div>
+<div class="tres"><div><div class="mut">CDI a.a.</div><b class="num" id="mcdi">–</b></div><div><div class="mut">Selic meta</div><b class="num" id="msel">–</b></div><div><div class="mut">IPCA 12m</div><b class="num" id="mipca">–</b></div></div>
+<div id="real" class="mut"></div><div id="spark"></div><button id="atu">Atualizar agora</button></div>
+<div class="card destaque"><h2>Total guardado</h2><div class="valor" id="total"></div><div id="pct" class="ok"></div>
+<h2>Projeção em 12 meses</h2><div id="proj"></div></div>
+<div class="card"><h2>Distribuição das metas</h2><div class="anel" id="anel"></div></div>
+<div class="card"><h2>Acompanhamento</h2><div id="trk"></div></div>
+<div class="card"><h2>Depósitos recentes</h2><div id="hist"></div></div>
+</div>
+<div class="aba" id="metas" hidden></div>
+<div class="aba" id="bancos" hidden><div class="card"><h2>Comparar bancos</h2><label>Valor guardado (R$)<input id="cv" inputmode="decimal" value="1.000"></label><label>Tempo (meses)<input id="cm" inputmode="numeric" value="12"></label><div class="mut">Líquido de IR, pela taxa padrão de cada um. Taxas pesquisadas em 30/12/2026; confira no app do banco antes de aplicar.</div></div><div class="card" id="rank"></div></div>
+<div class="aba" id="ajustes" hidden><div class="card"><h2>Rendimento</h2><label>CDI ao ano (%)<input id="cdi" inputmode="decimal"></label><button id="auto">Usar o CDI do Banco Central</button><div class="mut">Simulação de CDB a 100% do CDI com taxa constante, já descontando o Imposto de Renda. É uma estimativa.</div></div></div>
+<div class="mut" id="aviso"></div>
+</main>
+<nav><button class="on" data-a="painel">Painel</button><button data-a="metas">Metas</button><button data-a="bancos">Bancos</button><button class="p" id="nova" style="color:#032224">+ Meta</button><button data-a="ajustes">Ajustes</button></nav>
+<div id="veu" hidden><form id="f">
+<h2 id="tit"></h2>
+<label>Nome da meta<input id="nome" maxlength="40" placeholder="Ex.: Viagem"></label>
+<label>Valor da meta (R$)<input id="alvo" inputmode="decimal" placeholder="10.000"></label>
+<label>Já guardado (R$)<input id="tem" inputmode="decimal" placeholder="0"></label>
+<label>Quanto guardar por mês (R$)<input id="mes" inputmode="decimal" placeholder="500"></label>
+<label>Ou em quantos meses quer chegar<input id="prazo" inputmode="numeric"></label>
+<label>Banco onde vai guardar<input id="banco" list="lb" placeholder="Digite: Nubank, Inter, Itaú..."></label><datalist id="lb"></datalist>
+<div id="binfo" class="mut"></div>
+<label>Rendimento (% do CDI)<input id="pctb" inputmode="decimal" placeholder="100"></label>
+<label>Foto da meta<input id="img" type="file" accept="image/*"></label>
+<div id="erro" role="alert" style="color:#ff8fa3"></div>
+<div class="duo"><button type="button" id="canc">Cancelar</button><button class="p">Salvar</button></div>
+</form></div>
+<script>
+const $=id=>document.getElementById(id);
+const CORES=["#3ee6d2","#d5e3e8","#2b8fd6","#177e89","#8fb8ff","#4a6b7a","#a7f3d0","#1f4e79"];
+let metas=[],cdi=13.65,atual=null,foto="",real=null;
+try{metas=JSON.parse(localStorage.getItem("alvo"))||[];cdi=+localStorage.getItem("alvo-cdi")||13.65}catch(e){}
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function num(s){s=s.trim();if(!s)return 0;if(s.includes(",")||/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"").replace(",",".");return /^\d+(\.\d+)?$/.test(s)?+s:NaN}
+const ir=m=>m<=6?.225:m<=12?.20:m<=24?.175:.15;
+/* valor líquido após n meses; cada depósito paga IR conforme o próprio tempo aplicado */
+function liquido(tem,mes,n,taxa){const i=Math.pow(1+taxa/100,1/12)-1;const um=(v,m)=>v+v*(Math.pow(1+i,m)-1)*(1-ir(m));let t=n?um(tem,n):tem;for(let k=1;k<=n;k++)t+=um(mes,n-k);return t}
+function meses(alvo,tem,mes,taxa){for(let n=0;n<=600;n++)if(liquido(tem,mes,n,taxa)>=alvo-.005)return n;return null}
+function mensal(alvo,tem,n,taxa){const base=liquido(tem,0,n,taxa);if(base>=alvo)return 0;return Math.ceil((alvo-base)/liquido(0,1,n,taxa)*100)/100}
+
+function gravar(){if(real)return;try{localStorage.setItem("alvo",JSON.stringify(metas));localStorage.setItem("alvo-cdi",cdi);$("aviso").textContent=""}catch(e){$("aviso").textContent="Não foi possível guardar. Tente fotos menores."}}
+function el(t,txt,c){const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e}
+function sv(t,a,pai){const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);if(pai)pai.append(e);return e}
+function barra(p){const b=el("div",null,"barra"),i=el("i");i.style.width=Math.min(100,p)+"%";b.append(i);return b}
+function projecao(){comparar();const soma=f=>metas.reduce((s,m)=>s+f(m),0),a=[],b=[];
+for(let n=0;n<=12;n++){a.push(soma(m=>liquido(m.tem,m.mes,n,taxaDe(m.pct||100))));b.push(soma(m=>m.tem+m.mes*n))}
+const max=Math.max(...a,1),X=n=>8+n*24.8,Y=v=>140-v/max*115,cam=l=>l.map((v,n)=>(n?"L":"M")+X(n)+" "+Y(v)).join("");
+const s=sv("svg",{viewBox:"0 0 314 162",role:"img","aria-label":"Projeção: "+brl(a[12])+" em 12 meses"}),g=sv("linearGradient",{id:"g",x1:0,y1:0,x2:0,y2:1},sv("defs",{},s));
+sv("stop",{offset:0,"stop-color":"#3ee6d2","stop-opacity":.55},g);sv("stop",{offset:1,"stop-color":"#3ee6d2","stop-opacity":0},g);
+[25,63,102,140].forEach(y=>sv("line",{x1:8,x2:306,y1:y,y2:y,stroke:"#ffffff12"},s));
+sv("path",{d:cam(a)+"L306 140L8 140Z",fill:"url(#g)"},s);
+sv("path",{d:cam(b),fill:"none",stroke:"#8aa3ab","stroke-dasharray":"4 4"},s);
+sv("path",{d:cam(a),fill:"none",stroke:"#3ee6d2","stroke-width":2.5,style:"filter:drop-shadow(0 0 5px #3ee6d2)"},s);
+[0,3,6,9,12].forEach(n=>{sv("circle",{cx:X(n),cy:Y(a[n]),r:3.5,fill:"#03090d",stroke:"#fff","stroke-width":2},s);sv("text",{x:X(n),y:156,"text-anchor":n?n<12?"middle":"end":"start"},s).textContent=n?n+"m":"Hoje"});
+$("proj").replaceChildren(s,el("div","Em 12 meses: "+brl(a[12])+" (tracejado: sem rendimento)","mut"))}
+let sel=-1,verGuardado=false;
+function anel(){const val=m=>verGuardado?m.tem:m.alvo,tot=metas.reduce((s,m)=>s+val(m),0);if(sel>=metas.length)sel=-1;
+const bts=el("div",null,"duo");[["Por valor da meta",false],["Por valor guardado",true]].forEach(([n,v])=>{const b=el("button",n,v===verGuardado?"p":"");b.onclick=()=>{verGuardado=v;anel()};bts.append(b)});
+const s=sv("svg",{viewBox:"0 0 200 200",class:"pizza",role:"img","aria-label":"Gráfico de distribuição das metas"});
+sv("circle",{cx:100,cy:100,r:97,fill:"none",stroke:"#3ee6d240","stroke-dasharray":"1 6"},s);
+const arco=(c,t,o,w,op)=>sv("circle",{cx:100,cy:100,r:74,fill:"none",stroke:c,"stroke-width":w,opacity:op,pathLength:100,"stroke-dasharray":t+" "+(100-t),"stroke-dashoffset":-o,transform:"rotate(-90 100 100)"},s);
+arco("#ffffff10",100,0,26,1);const toque=i=>{sel=sel===i?-1:i;anel()};let o=0;const itens=el("div");
+metas.forEach((m,i)=>{const t=tot?val(m)/tot*100:0,c=CORES[i%8],on=sel===i;
+if(t){const a=arco(c,Math.max(.4,t-(metas.length>1?.8:0)),o,on?36:26,sel<0||on?1:.3);a.style.cursor="pointer";a.onclick=()=>toque(i)}o+=t;
+const b=el("button",null,"fatia"+(on?" on":"")),p=el("span",null,"ponto"),nm=el("span",null,"nm"),vl=el("span",null,"vl");p.style.background=c;
+nm.append(el("b",m.nome),el("span",Math.floor(Math.min(100,m.tem/m.alvo*100))+"% concluída","mut"));vl.append(el("b",brl(val(m))),el("span",Math.round(t)+"% do total","mut"));
+b.append(p,nm,vl);b.onclick=()=>toque(i);itens.append(b)});
+const m=metas[sel],txt=(y,v,cls)=>{sv("text",{x:100,y,"text-anchor":"middle",class:cls},s).textContent=v};
+txt(84,m?m.nome.slice(0,14):verGuardado?"Guardado":"Total das metas","c1");txt(106,brl(m?val(m):tot),"c2");txt(125,m?Math.round(tot?val(m)/tot*100:0)+"% do total":metas.length+(metas.length===1?" meta":" metas"),"c3");
+if(!metas.length)itens.append(el("div","Crie uma meta para ver a divisão.","mut"));$("anel").replaceChildren(bts,s,itens)}
+function guardar(m){const v=Math.min(m.mes,Math.max(0,m.alvo-m.tem));if(!v)return;m.tem+=v;(m.hist=m.hist||[]).push({t:Date.now(),v});gravar();desenhar()}
+const pc=v=>v.toLocaleString("pt-BR",{maximumFractionDigits:2})+"%";
+function detalhe(m,n){const d=el("details"),w=el("div",null,"rola"),t=el("table");d.append(el("summary","Ver simulação mês a mês"));
+const linha=(v,tag)=>{const tr=el("tr");v.forEach(x=>tr.append(el(tag||"td",x)));t.append(tr)};
+linha(["Mês","Aplicado","Líquido","Rendimento"],"th");
+for(let k=1;k<=n;k++){const ap=m.tem+m.mes*k,l=liquido(m.tem,m.mes,k,taxaDe(m.pct||100));linha([k,brl(ap),brl(l),brl(l-ap)])}
+const dia=(Math.pow(1+cdi/100,1/252)-1)*(m.pct||100)/100;w.append(t);d.append(el("div","Hoje o valor guardado rende cerca de "+brl(m.tem*dia)+" por dia útil, antes do IR.","mut"),w);return d}
+let manual=false,merc={};
+try{manual=localStorage.getItem("alvo-manual")==="1";merc=JSON.parse(localStorage.getItem("alvo-merc"))||{}}catch(e){}
+const serie=async(c,n)=>{const r=await fetch("https://api.bcb.gov.br/dados/serie/bcdata.sgs."+c+"/dados/ultimos/"+n+"?formato=json",{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!j.length||j.some(x=>!isFinite(+x.valor)))throw 0;return j};
+function mercado(ok){const u=a=>a&&a[a.length-1],c=u(merc.cdi),se=u(merc.selic),ip=u(merc.ipca);
+$("status").className=ok?"ok vivo":"mut";
+$("status").textContent=c?(ok?"Ao vivo · dado de "+c.data:"Sem conexão com o BC · último dado salvo, de "+c.data):"Sem conexão com o BC. Usando CDI de "+pc(cdi)+" (valor de referência de dez/2026).";
+$("mcdi").textContent=c?pc(+c.valor):"–";$("msel").textContent=se?pc(+se.valor):"–";$("mipca").textContent=ip?pc(+ip.valor):"–";
+$("real").textContent=c&&ip?"CDI acima da inflação, antes do IR: "+pc(((1+c.valor/100)/(1+ip.valor/100)-1)*100)+" ao ano.":"";
+$("spark").replaceChildren();if(c&&merc.cdi.length>1){const v=merc.cdi.map(x=>+x.valor),mn=Math.min(...v),mx=Math.max(...v),g=sv("svg",{viewBox:"0 0 300 50","aria-label":"CDI nos últimos "+v.length+" dias úteis"});
+sv("polyline",{points:v.map((y,i)=>i*300/(v.length-1)+","+(mx===mn?25:45-(y-mn)/(mx-mn)*40)).join(" "),fill:"none",stroke:"#3ee6d2","stroke-width":2},g);$("spark").append(g,el("div","CDI nos últimos "+v.length+" dias úteis","mut"))}}
+async function atualizar(){$("status").textContent="Consultando o Banco Central...";try{const[c,se,ip]=await Promise.all([serie(4389,20),serie(432,1),serie(13522,1)]);merc={cdi:c,selic:se,ipca:ip};
+if(!manual){cdi=+c[c.length-1].valor;$("cdi").value=String(cdi).replace(".",",")}
+try{localStorage.setItem("alvo-merc",JSON.stringify(merc))}catch(e){}mercado(true);gravar();desenhar()}catch(e){mercado(false)}}
+function modo(v){manual=v;try{localStorage.setItem("alvo-manual",v?"1":"0")}catch(e){}}
+/* taxas padrão em % do CDI, pesquisadas em 30/12/2026 */
+const BANCOS=[["Nubank",100,"Caixinha. Turbo de 115% ou 120% tem condições e limite. FGC."],["Inter",100,"Porquinho por Objetivo. O Porquinho Dia a Dia rende 80%. FGC."],["Itaú",100,"Cofrinhos. Confira a taxa na hora de aplicar."],["Banco do Brasil",96,"Cofrinho BB é um fundo: 96% foi o rendimento de 12 meses até out/2026, não é garantido."],["Mercado Pago",100,"Cofrinho em títulos públicos, sem FGC. Há 115% e 120% com condições."],["PicPay",102,"Cofrinho. FGC. O turbinado não é oferecido a contas novas."],["99Pay",110,"110% só até R$ 5 mil; acima disso, 80%. Sem FGC."],["Bradesco",0],["Santander",0],["Caixa",0],["C6 Bank",0]];
+const achar=n=>BANCOS.find(b=>norm(b[0])===norm(n));
+const norm=t=>t.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const taxaDe=p=>(Math.pow(1+(Math.pow(1+cdi/100,1/252)-1)*p/100,252)-1)*100;
+function comparar(){const v=num($("cv").value),n=num($("cm").value);if(!(v>0)||!Number.isInteger(n)||n<1||n>600){$("rank").replaceChildren(el("div","Informe um valor e um prazo em meses.","mut"));return}
+const l=BANCOS.filter(b=>b[1]).map(([nome,p,obs])=>[nome,p,liquido(v,0,n,taxaDe(nome==="99Pay"&&v>5000?(5000*110+(v-5000)*80)/v:p))]).sort((a,b)=>b[2]-a[2]);
+$("rank").replaceChildren(el("h2","Quanto você teria"),...l.map(([nome,p,q],i)=>{const d=el("div"),x=el("div",null,"linha");x.append(el("span",(i+1)+". "+nome+" · "+p+"%"),el("b",brl(q),"ok"));d.append(x,barra((q-v)/(l[0][2]-v)*100),el("div","Rendimento de "+brl(q-v),"mut"));return d}),el("div","Bradesco, Santander, Caixa e C6 não estão no ranking porque não tenho uma taxa confirmada.","mut"))}
+function desenhar(){
+const tem=metas.reduce((s,m)=>s+m.tem,0),alvo=metas.reduce((s,m)=>s+m.alvo,0);
+$("total").textContent=brl(tem);$("pct").textContent=alvo?Math.floor(Math.min(100,tem/alvo*100))+"% de "+brl(alvo):"Comece criando sua primeira meta";
+projecao();anel();
+$("trk").replaceChildren(...metas.map(m=>{const d=el("div"),l=el("div",null,"linha"),p=Math.floor(Math.min(100,m.tem/m.alvo*100));l.append(el("span",m.nome),el("b",p+"%","ok"));d.style.marginBottom="12px";d.append(l,barra(p),el("div",brl(m.tem)+" de "+brl(m.alvo),"mut"));return d}));
+if(!metas.length)$("trk").append(el("div","Nenhuma meta ainda.","mut"));
+const h=metas.flatMap(m=>(m.hist||[]).map(x=>({...x,n:m.nome}))).sort((a,b)=>b.t-a.t).slice(0,6);
+$("hist").replaceChildren(...h.map(x=>{const l=el("div",null,"linha");l.style.padding="6px 0";l.append(el("span",new Date(x.t).toLocaleDateString("pt-BR").slice(0,5)+" · "+x.n),el("b","+ "+brl(x.v),"ok"));return l}));
+if(!h.length)$("hist").append(el("div","Seus depósitos aparecem aqui.","mut"));
+$("metas").replaceChildren(...metas.map(m=>{const c=el("div",null,"card"),capa=el("div",null,"capa"),falta=Math.max(0,m.alvo-m.tem),n=meses(m.alvo,m.tem,m.mes,taxaDe(m.pct||100));
+if(m.foto)capa.style.backgroundImage="url("+m.foto+")";c.append(capa,el("h2",m.nome),el("div",(m.banco||"Banco não informado")+" · "+(m.pct||100)+"% do CDI","mut"),el("div",brl(m.tem),"valor"),barra(m.tem/m.alvo*100),el("div","Meta de "+brl(m.alvo)+" · faltam "+brl(falta),"mut"));
+if(!falta)c.append(el("div","Meta alcançada!","ok"));else if(n===null)c.append(el("div","Aumente o valor mensal para chegar lá."));else{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+n);
+c.append(el("div",brl(m.mes)+" por mês: "+n+(n===1?" mês":" meses")+", "+d.toLocaleDateString("pt-BR",{month:"short",year:"numeric"}),"ok"),el("div","Rendimento líquido estimado: "+brl(Math.max(0,liquido(m.tem,m.mes,n,taxaDe(m.pct||100))-m.tem-m.mes*n))))}
+if(falta&&n)c.append(detalhe(m,n));const g=el("button","Registrar depósito do mês","p"),b=el("div",null,"duo"),ed=el("button","Editar"),x=el("button","Excluir");
+g.onclick=()=>guardar(m);ed.onclick=()=>abrir(m);x.onclick=()=>{if(x.textContent==="Excluir"){x.textContent="Confirmar";return}metas=metas.filter(y=>y!==m);gravar();desenhar()};
+b.append(ed,x);c.append(g,b);return c}));
+if(!metas.length)$("metas").append(el("div","Toque em + Meta para criar a primeira.","card mut"))}
+function abrir(m){atual=m;foto=m?m.foto:"";$("f").reset();$("veu").hidden=false;$("erro").textContent="";$("tit").textContent=m?"Editar meta":"Nova meta";$("binfo").textContent="";if(m){$("banco").value=m.banco||"";$("pctb").value=String(m.pct||100).replace(".",",")}
+if(m){$("nome").value=m.nome;for(const k of["alvo","tem","mes"])$(k).value=m[k].toFixed(2).replace(".",",")}}
+const fechar=()=>$("veu").hidden=true;
+$("nova").onclick=()=>abrir(null);$("canc").onclick=fechar;
+$("img").onchange=()=>{const a=$("img").files[0];if(!a)return;const u=URL.createObjectURL(a),i=new Image();
+i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);foto=c.toDataURL("image/jpeg",.75);URL.revokeObjectURL(u)};
+i.onerror=()=>$("erro").textContent="Não consegui abrir essa imagem. Use JPG ou PNG.";i.src=u};
+$("f").onsubmit=e=>{e.preventDefault();const nome=$("nome").value.trim(),alvo=num($("alvo").value),tem=num($("tem").value),p=num($("prazo").value);let mes=num($("mes").value);
+if(!nome||!(alvo>0)||!(tem>=0)){$("erro").textContent="Preencha o nome e o valor da meta.";return}
+const banco=$("banco").value.trim(),pct=num($("pctb").value)||100;if(!(pct>0&&pct<=300)){$("erro").textContent="Confira o percentual do CDI.";return}
+if(p){if(!Number.isInteger(p)||p>600){$("erro").textContent="Use um prazo em meses, até 600.";return}mes=mensal(alvo,tem,p,taxaDe(pct))}
+else if(!(mes>0)&&tem<alvo){$("erro").textContent="Informe o valor por mês ou o prazo.";return}
+const m={banco,pct,nome,alvo,tem,mes:mes||0,foto,hist:atual?atual.hist:[]};if(atual)metas[metas.indexOf(atual)]=m;else metas.push(m);gravar();fechar();desenhar()};
+$("cdi").value=String(cdi).replace(".",",");$("cdi").onchange=()=>{const v=num($("cdi").value);if(v>0&&v<100){cdi=v;modo(true);gravar();desenhar()}};
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-a]").forEach(x=>{x.classList.toggle("on",x===b);$(x.dataset.a).hidden=x!==b});scrollTo(0,0)});
+$("ex").onclick=()=>{if(real){metas=real;real=null}else{real=metas;const t=Date.now();metas=[["Viagem",8000,3200,400],["Moto",18000,5400,700],["Reserva",12000,7800,500],["Notebook",5000,1500,300]].map(([nome,alvo,tem,mes],i)=>({banco:["Nubank","Inter","Mercado Pago","PicPay"][i],pct:[100,100,100,102][i],nome,alvo,tem,mes,foto:"",hist:[{t:t-i*86400000*3,v:mes}]}))}
+$("ex").textContent=real?"Sair do exemplo":"Ver exemplo";desenhar()};
+$("dia").textContent=new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});
+desenhar();
+BANCOS.forEach(b=>$("lb").append(new Option(b[0])));
+$("banco").oninput=()=>{const b=achar($("banco").value);if(!b){$("binfo").textContent="";return}$("pctb").value=b[1]||"";$("binfo").textContent=b[1]?b[2]+" Pesquisado em 30/12/2026.":"Sem taxa confirmada. Veja no app do banco e digite abaixo."};
+$("cv").oninput=$("cm").oninput=comparar;
+$("atu").onclick=atualizar;$("auto").onclick=()=>{modo(false);atualizar()};
+atualizar();setInterval(atualizar,18e5);document.addEventListener("visibilitychange",()=>{if(!document.hidden)atualizar()});
+</script>
